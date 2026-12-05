@@ -194,8 +194,11 @@ input[type="range"] {
 }
 
 .menu-box h1 {
-  color: var(--primary-hover);
-  font-size: 2rem;
+  color: var(--primary);
+  font-family: 'Anton', sans-serif;
+  font-size: 2.6rem;
+  font-weight: normal;
+  letter-spacing: 3px;
 }
 
 .menu-box p {
