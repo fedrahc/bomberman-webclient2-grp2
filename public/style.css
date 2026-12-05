@@ -1,3 +1,27 @@
+/* Palette du jeu : bleu nuit + orange (orange = prisonniers, bleu = policiers) */
+:root {
+  /* Fonds */
+  --bg-page: #0b1226;
+  --bg-box: #131d38;
+  --bg-card: #1c2849;
+  --border: #26355c;
+
+  /* Couleurs principales */
+  --primary: #f98d00;
+  --primary-hover: #ffa733;
+  --accent: #4e71f1;
+
+  /* Texte */
+  --text: #fef9f2;
+  --text-muted: #a8b3cf;
+  --text-on-primary: #1b1202;
+
+  /* États */
+  --success: #22c55e;
+  --danger: #ef4444;
+}
+
+
 * {
   box-sizing: border-box;
   margin: 0;
