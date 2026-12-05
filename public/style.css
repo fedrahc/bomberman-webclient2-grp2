@@ -201,6 +201,30 @@ input[type="range"] {
   letter-spacing: 3px;
 }
 
+/* Logo tampon du menu */
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-tampon {
+  width: 260px;
+  height: auto;
+}
+
+.logo-tampon .encre {
+  fill: none;
+  stroke: var(--primary);
+}
+
+.logo-tampon text {
+  fill: var(--primary);
+  font-family: 'Anton', sans-serif;
+}
+
+
 .menu-box p {
   color: var(--text-muted);
   font-size: 0.95rem;
