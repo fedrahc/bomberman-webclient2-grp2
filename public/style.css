@@ -7,8 +7,8 @@
   --border: #26355c;
 
   /* Couleurs principales */
-  --primary: #f98d00;
-  --primary-hover: #ffa733;
+   --primary: #ea580c;
+  --primary-hover: #f97316;
   --accent: #4e71f1;
 
   /* Texte */
@@ -67,7 +67,7 @@ body {
 
 .settings-corner-btn:hover {
   background: #2f3640;
-  border-color: #ff4757;
+  border-color: var(--primary-hover);
 }
 
 /* Modale des Paramètres */
@@ -90,7 +90,7 @@ body {
 }
 
 .settings-box h2 {
-  color: #ff4757;
+  color: var(--primary-hover);
   text-align: center;
   margin-bottom: 5px;
 }
@@ -117,7 +117,7 @@ body {
 
 input[type="range"] {
   width: 100%;
-  accent-color: #ff4757;
+  accent-color: var(--primary-hover);
   cursor: pointer;
 }
 
@@ -146,7 +146,7 @@ input[type="range"] {
 }
 
 .keybind-btn.listening {
-  background: #ff4757;
+  background: var(--primary-hover);
   color: white;
   border-color: white;
 }
@@ -171,7 +171,7 @@ input[type="range"] {
 .checkbox-label input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: #ff4757;
+  accent-color: var(--primary-hover);
   cursor: pointer;
 }
 
@@ -194,7 +194,7 @@ input[type="range"] {
 }
 
 .menu-box h1 {
-  color: #ff4757;
+  color: var(--primary-hover);
   font-size: 2rem;
 }
 
@@ -215,7 +215,7 @@ input[type="text"] {
 }
 
 input[type="text"]:focus {
-  border-color: #ff4757;
+  border-color: var(--primary-hover);
 }
 
 .menu-buttons {
@@ -240,8 +240,8 @@ input[type="text"]:focus {
 }
 
 .btn.primary {
-  background-color: #ff4757;
-  color: white;
+  background-color: var(--primary-hover);
+  color: var(--text-on-primary);
 }
 .btn.primary:hover {
   background-color: #ff6b81;
@@ -307,7 +307,7 @@ input[type="text"]:focus {
 
 #sidebar h2 {
   font-size: 1.6rem;
-  color: #ff4757;
+  color: var(--primary-hover);
   text-align: center;
 }
 
@@ -329,7 +329,7 @@ input[type="text"]:focus {
 #timer-display {
   font-size: 1.5rem;
   font-weight: bold;
-  color: #ff4757;
+  color: var(--primary-hover);
   text-align: center;
 }
 
