@@ -54,9 +54,9 @@ body {
   top: 15px;
   left: 15px;
   z-index: 1000;
-  background: #222436;
+  background: var(--bg-card);
   color: #f1f2f6;
-  border: 2px solid #2f3640;
+  border: 2px solid var(--border);
   padding: 8px 14px;
   border-radius: 8px;
   font-weight: bold;
@@ -66,7 +66,7 @@ body {
 }
 
 .settings-corner-btn:hover {
-  background: #2f3640;
+  background: var(--border);
   border-color: var(--primary-hover);
 }
 
@@ -96,10 +96,10 @@ body {
 }
 
 .setting-section {
-  background: #1e1f2e;
+  background: var(--bg-card);
   padding: 15px;
   border-radius: 10px;
-  border: 1px solid #2f3640;
+  border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -135,9 +135,9 @@ input[type="range"] {
 }
 
 .keybind-btn {
-  background: #0f1016;
+  background: var(--bg-page);
   color: #ffa502;
-  border: 1px solid #2f3640;
+  border: 1px solid var(--border);
   padding: 6px 12px;
   border-radius: 6px;
   min-width: 110px;
@@ -153,10 +153,10 @@ input[type="range"] {
 
 /* Option Bots dans le Lobby */
 .bot-option-box {
-  background: #1e1f2e;
+  background: var(--bg-card);
   padding: 12px;
   border-radius: 8px;
-  border: 1px solid #2f3640;
+  border: 1px solid var(--border);
 }
 
 .checkbox-label {
@@ -177,10 +177,10 @@ input[type="range"] {
 
 /* Boîtes centrales */
 .menu-box {
-  background: #181925;
+  background: var(--bg-box);
   padding: 35px;
   border-radius: 16px;
-  border: 2px solid #2f3640;
+  border: 2px solid var(--border);
   text-align: center;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
   display: flex;
@@ -206,8 +206,8 @@ input[type="range"] {
 input[type="text"] {
   padding: 12px;
   border-radius: 8px;
-  border: 2px solid #2f3640;
-  background: #0f1016;
+  border: 2px solid var(--border);
+  background: var(--bg-page);
   color: white;
   font-size: 1rem;
   text-align: center;
@@ -252,7 +252,7 @@ input[type="text"]:focus {
 }
 
 .btn.secondary {
-  background-color: #2f3640;
+  background-color: var(--border);
   color: white;
 }
 .btn.secondary:hover {
@@ -274,10 +274,10 @@ input[type="text"]:focus {
   align-items: center;
   justify-content: space-between;
   padding: 10px 14px;
-  background: #1e1f2e;
+  background: var(--bg-card);
   border-radius: 8px;
   font-size: 0.9rem;
-  border: 1px solid #2f3640;
+  border: 1px solid var(--border);
 }
 
 .player-dot {
@@ -296,8 +296,8 @@ input[type="text"]:focus {
 
 #sidebar {
   width: 320px;
-  background-color: #181925;
-  border-right: 2px solid #2f3640;
+  background-color: var(--bg-box);
+  border-right: 2px solid var(--border);
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -312,7 +312,7 @@ input[type="text"]:focus {
 }
 
 .card {
-  background-color: #222436;
+  background-color: var(--bg-card);
   border-radius: 10px;
   padding: 12px 15px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
@@ -322,7 +322,7 @@ input[type="text"]:focus {
   font-size: 0.9rem;
   margin-bottom: 8px;
   color: #a4b0be;
-  border-bottom: 1px solid #2f3640;
+  border-bottom: 1px solid var(--border);
   padding-bottom: 4px;
 }
 
@@ -349,12 +349,12 @@ input[type="text"]:focus {
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
   border-radius: 12px;
   overflow: hidden;
-  border: 4px solid #2f3640;
+  border: 4px solid var(--border);
 }
 
 canvas {
   display: block;
-  background-color: #191a26;
+  background-color: var(--bg-page);
   /* agrandir grille*/
   width: 550px;
   height: 550px;
@@ -363,10 +363,10 @@ canvas {
 
 /* Tableau de fin de partie */
 .scoreboard-container {
-  background: #1e1f2e;
+  background: var(--bg-card);
   border-radius: 10px;
   padding: 10px;
-  border: 1px solid #2f3640;
+  border: 1px solid var(--border);
 }
 
 #final-score-table {
@@ -377,7 +377,7 @@ canvas {
 #final-score-table th, #final-score-table td {
   padding: 10px;
   text-align: left;
-  border-bottom: 1px solid #2f3640;
+  border-bottom: 1px solid var(--border);
 }
 
 #final-score-table th {
