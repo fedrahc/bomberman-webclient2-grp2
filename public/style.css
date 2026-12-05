@@ -332,6 +332,10 @@ input[type="text"]:focus {
 canvas {
   display: block;
   background-color: #191a26;
+  /* agrandir grille*/
+  width: 550px;
+  height: 550px;
+  image-rendering: pixelated;
 }
 
 /* Tableau de fin de partie */
