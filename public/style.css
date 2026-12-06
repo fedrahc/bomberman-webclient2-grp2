@@ -519,13 +519,16 @@ canvas {
 }
 
 /* Projecteurs qui balaient le fond du menu */
-#menu-screen {
+#menu-screen,
+#lobby-screen,
+#gameover-screen {
   position: relative;
   overflow: hidden;
 }
 
-#menu-screen::before,
-#menu-screen::after {
+#menu-screen::before, #menu-screen::after,
+#lobby-screen::before, #lobby-screen::after,
+#gameover-screen::before, #gameover-screen::after {
   content: "";
   position: absolute;
   width: 420px;
@@ -536,11 +539,15 @@ canvas {
   mix-blend-mode: screen;
 }
 
-#menu-screen::before {
+#menu-screen::before,
+#lobby-screen::before,
+#gameover-screen::before {
   animation: projecteur1 9s ease-in-out infinite alternate;
 }
 
-#menu-screen::after {
+#menu-screen::after,
+#lobby-screen::after,
+#gameover-screen::after {
   animation: projecteur2 11s ease-in-out infinite alternate;
 }
 
@@ -562,8 +569,9 @@ canvas {
 
 /* Pas d'animation si l'utilisateur a réduit les mouvements */
 @media (prefers-reduced-motion: reduce) {
-  #menu-screen::before,
-  #menu-screen::after {
+  #menu-screen::before, #menu-screen::after,
+  #lobby-screen::before, #lobby-screen::after,
+  #gameover-screen::before, #gameover-screen::after {
     animation: none;
   }
 }
