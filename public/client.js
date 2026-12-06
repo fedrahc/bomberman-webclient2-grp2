@@ -191,12 +191,12 @@ btnSolo.addEventListener('click', () => {
 
 btnMulti.addEventListener('click', () => {
   const name = nameInput.value.trim();
-  socket.emit('joinLobby', name);
-  showScreen('lobby');
+  sessionStorage.setItem('playerName', name);
+  window.location.href = '/salons.html';
 });
 
 btnLobbyBack.addEventListener('click', () => {
-  socket.emit('leaveLobby');
+  socket.emit('leaveRoom');
   showScreen('menu');
 });
 
@@ -205,7 +205,7 @@ chkFillBots.addEventListener('change', () => {
 });
 
 btnLaunchMulti.addEventListener('click', () => {
-  socket.emit('launchMultiGame', { fillWithBots: chkFillBots.checked });
+  socket.emit('launchRoomGame', { fillWithBots: chkFillBots.checked });
 });
 
 btnQuitGame.addEventListener('click', () => {
@@ -214,6 +214,7 @@ btnQuitGame.addEventListener('click', () => {
 
 btnRestartMatch.addEventListener('click', () => {
   socket.emit('restartMatch');
+  socket.emit('restartRoomGame');
 });
 
 btnGameoverMenu.addEventListener('click', () => {
@@ -238,7 +239,7 @@ function updateLaunchButtonState() {
 // ==========================================
 // 3. ÉVÉNEMENTS SOCKET.IO
 // ==========================================
-socket.on('updateLobby', (players) => {
+function updateLobbyUI(players) {
   lobbyPlayerList.innerHTML = '';
   currentLobbyCount = players.length;
   let amIHost = false;
@@ -262,7 +263,8 @@ socket.on('updateLobby', (players) => {
     hostBotOption.classList.add('hidden');
     lobbyStatus.innerText = 'En attente du lancement par l’hôte...';
   }
-});
+}
+socket.on('updateLobby', updateLobbyUI);
 
 socket.on('lobbyError', (msg) => {
   alert(msg);
@@ -401,4 +403,48 @@ function gameLoop() {
   if (screens.game.classList.contains('hidden')) return;
   renderGame(gameState);
   requestAnimationFrame(gameLoop);
+}
+
+socket.on('roomCreated', (data) => {
+
+  console.log('Salon créé :', data.code);
+
+  document.getElementById('room-code-display').textContent = data.code;
+
+  updateLobbyUI(data.players);
+
+  showScreen('lobby');
+});
+
+socket.on('roomJoined', (data) => {
+
+  console.log('Salon rejoint :', data.code);
+
+  document.getElementById('room-code-display').textContent = data.code;
+
+  updateLobbyUI(data.players);
+
+  showScreen('lobby');
+});
+
+// Récupération du choix multijoueur
+const roomAction = sessionStorage.getItem('roomAction');
+const roomCode = sessionStorage.getItem('roomCode');
+const playerName = sessionStorage.getItem('playerName');
+
+// Suppression des informations temporaires
+sessionStorage.removeItem('roomAction');
+sessionStorage.removeItem('roomCode');
+sessionStorage.removeItem('playerName');
+
+if (roomAction === 'create') {
+
+  socket.emit('createRoom', playerName);
+
+} else if (roomAction === 'join') {
+
+  socket.emit('joinRoom', {
+    code: roomCode,
+    playerName: playerName
+  });
 }

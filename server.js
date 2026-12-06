@@ -12,9 +12,80 @@ app.use(express.static('public'));
 
 // Gestion des parties
 const soloGames = new Map();
-const multiGame = new Game(io);
 
-let lobbyPlayers = {};
+const rooms = new Map();
+
+function generateRoomCode() {
+    let code;
+
+    do {
+        code = Math.random().toString(36)
+            .substring(2, 8).toUpperCase();
+    } while (code.length !== 6 || rooms.has(code));
+
+    return code;
+}
+
+function createRoom(socketId, playerName) {
+    const code = generateRoomCode();
+
+    const room = {
+        code: code,
+        game: new Game(io, code),
+        players: {}
+    };
+
+    room.players[socketId] = {
+        id: socketId,
+        name: playerName || "Joueur 1",
+        isHost: true
+    };
+
+    rooms.set(code, room);
+
+    return room;
+}
+
+function getPlayerRoom(socketId) {
+    for (const room of rooms.values()) {
+        if (room.players[socketId]) {
+            return room;
+        }
+    }
+
+    return null;
+}
+
+function removePlayerFromRoom(socketId) {
+    const room = getPlayerRoom(socketId);
+
+    if (!room) return;
+
+    const wasHost = room.players[socketId].isHost;
+
+    delete room.players[socketId];
+
+    if (room.game.players[socketId]) {
+        room.game.removePlayer(socketId);
+    }
+
+    const remainingIds = Object.keys(room.players);
+
+    if (remainingIds.length === 0) {
+        room.game.reset();
+        rooms.delete(room.code);
+        return;
+    }
+
+    if (wasHost) {
+        room.players[remainingIds[0]].isHost = true;
+    }
+
+    io.to(room.code).emit(
+        'updateLobby',
+        Object.values(room.players)
+    );
+}
 
 // Récupérer la partie d'un joueur
 function getPlayerGame(socketId) {
@@ -22,8 +93,10 @@ function getPlayerGame(socketId) {
         return soloGames.get(socketId);
     }
 
-    if (multiGame.players[socketId]) {
-        return multiGame;
+    const room = getPlayerRoom(socketId);
+
+    if (room) {
+        return room.game;
     }
 
     return null;
@@ -43,12 +116,142 @@ io.on('connection', (socket) => {
 
     console.log(`[Connexion] ${socket.id}`);
 
+    socket.on('createRoom', (playerName) => {
+        if (soloGames.has(socket.id)) {
+            socket.emit('lobbyError', 'Vous êtes déjà dans une partie solo.');
+            return;
+        }
+
+        if (getPlayerRoom(socket.id)) {
+            socket.emit('lobbyError', 'Vous êtes déjà dans un salon.');
+            return;
+        }
+
+        const room = createRoom(socket.id, playerName);
+
+        socket.join(room.code);
+
+        socket.emit('roomCreated', {
+            code: room.code,
+            players: Object.values(room.players)
+        });
+
+        console.log(`[Salon créé] ${room.code}`);
+    });
+
+    socket.on('joinRoom', (data) => {
+        if (soloGames.has(socket.id)) {
+            socket.emit('lobbyError', 'Vous êtes déjà dans une partie solo.');
+            return;
+        }
+
+        if (getPlayerRoom(socket.id)) {
+            socket.emit('lobbyError', 'Vous êtes déjà dans un salon.');
+            return;
+        }
+
+        if (!data || typeof data.code !== 'string') {
+            return;
+        }
+
+        const code = data.code.trim().toUpperCase();
+        const room = rooms.get(code);
+
+        if (!room) {
+            socket.emit('lobbyError', 'Salon introuvable.');
+            return;
+        }
+
+        if (room.game.isRunning || room.game.isGameOver) {
+            socket.emit('lobbyError', 'Partie déjà lancée.');
+            return;
+        }
+
+        if (room.players[socket.id]) {
+            return;
+        }
+
+        if (Object.keys(room.players).length >= 4) {
+            socket.emit('lobbyError', 'Le salon est complet.');
+            return;
+        }
+
+        room.players[socket.id] = {
+            id: socket.id,
+            name: data.playerName || 'Joueur',
+            isHost: false
+        };
+
+        socket.join(code);
+
+        socket.emit('roomJoined', {
+            code: code,
+            players: Object.values(room.players)
+        });
+
+        io.to(code).emit('updateLobby', Object.values(room.players));
+
+        console.log(`[Salon rejoint] ${socket.id} -> ${code}`);
+    });
+
+    socket.on('leaveRoom', () => {
+
+        const room = getPlayerRoom(socket.id);
+
+        if (!room) return;
+
+        socket.leave(room.code);
+
+        removePlayerFromRoom(socket.id);
+
+        console.log(`[Salon quitté] ${socket.id} -> ${room.code}`);
+    });
+
+    socket.on('launchRoomGame', (data) => {
+
+        const room = getPlayerRoom(socket.id);
+
+        if (!room) return;
+
+        if (!room.players[socket.id].isHost) return;
+
+        if (room.game.isRunning || room.game.isGameOver) return;
+
+        const fillWithBots = data?.fillWithBots === true;
+
+        const nbPlayers = Object.keys(room.players).length;
+
+        if (nbPlayers < 2 && !fillWithBots) {
+            socket.emit('lobbyError', 'Il faut au moins 2 joueurs.');
+            return;
+        }
+
+        room.game.initMulti(room.players, fillWithBots);
+
+        console.log(`[Partie lancée] ${room.code}`);
+    });
+
+    socket.on('restartRoomGame', () => {
+
+        const room = getPlayerRoom(socket.id);
+
+        if (!room) return;
+
+        if (!room.players[socket.id].isHost) return;
+
+        if (room.game.isRunning) return;
+
+        if (!room.game.isGameOver) return;
+
+        room.game.restartMulti();
+
+        console.log(`[Partie relancée] ${room.code}`);
+    });
+
     // --- MODE SOLO ---
     socket.on('startSolo', () => {
 
-        if (lobbyPlayers[socket.id] || multiGame.players[socket.id]) {
-            return;
-        }
+        if (getPlayerRoom(socket.id)) return;
 
         removeSoloGame(socket.id);
 
@@ -59,74 +262,6 @@ io.on('connection', (socket) => {
         game.initSolo(socket.id);
 
         console.log(`[Solo] Partie créée pour ${socket.id}`);
-    });
-
-    // --- SALON MULTIJOUEUR ---
-    socket.on('joinLobby', (playerName) => {
-
-        if (multiGame.isRunning) {
-            socket.emit('lobbyError', 'Une partie est déjà en cours.');
-            return;
-        }
-
-        if (lobbyPlayers[socket.id]) {
-            socket.emit('updateLobby', Object.values(lobbyPlayers));
-            return;
-        }
-
-        if (Object.keys(lobbyPlayers).length >= 4) {
-            socket.emit('lobbyError', 'Le salon est complet (4 joueurs max).');
-            return;
-        }
-
-        removeSoloGame(socket.id);
-
-        const isHost = Object.keys(lobbyPlayers).length === 0;
-
-        lobbyPlayers[socket.id] = {
-            id: socket.id,
-            name: typeof playerName === 'string' && playerName.trim()
-                ? playerName.trim()
-                : `Joueur ${Object.keys(lobbyPlayers).length + 1}`,
-            isHost
-        };
-
-        socket.join('multiRoom');
-
-        io.to('multiRoom').emit(
-            'updateLobby',
-            Object.values(lobbyPlayers)
-        );
-    });
-
-    // --- QUITTER LE SALON ---
-    socket.on('leaveLobby', () => {
-
-        socket.leave('multiRoom');
-
-        removePlayerFromLobby(socket.id);
-
-        multiGame.removePlayer(socket.id);
-    });
-
-    // --- LANCER LA PARTIE MULTIJOUEUR ---
-    socket.on('launchMultiGame', (data) => {
-
-        const player = lobbyPlayers[socket.id];
-
-        const fillWithBots =
-            data && typeof data.fillWithBots === 'boolean'
-                ? data.fillWithBots
-                : false;
-
-        const count = Object.keys(lobbyPlayers).length;
-
-        const canStart = fillWithBots ? count >= 1 : count >= 2;
-
-        if (player && player.isHost && canStart && !multiGame.isRunning) {
-
-            multiGame.initMulti(lobbyPlayers, fillWithBots);
-        }
     });
 
     // --- DÉPLACEMENT ---
@@ -172,21 +307,6 @@ io.on('connection', (socket) => {
 
             game.initSolo(socket.id);
 
-        } else if (game.mode === 'multi') {
-
-          const player = lobbyPlayers[socket.id];
-
-          const count = Object.keys(game.players).length;
-
-          if (count < 2) {
-            socket.emit('lobbyError',
-            'Impossible de relancer : pas assez de joueurs.');
-            return;
-          }
-
-          if (player && player.isHost) {
-            game.restartMulti();
-          }
         }
     });
 
@@ -197,37 +317,11 @@ io.on('connection', (socket) => {
 
         removeSoloGame(socket.id);
 
-        removePlayerFromLobby(socket.id);
-
-        multiGame.removePlayer(socket.id);
+        removePlayerFromRoom(socket.id);
 
         console.log('Parties solo actives :', soloGames.size);
     });
 });
-
-// --- SUPPRIMER UN JOUEUR DU SALON ---
-function removePlayerFromLobby(socketId) {
-
-    if (!lobbyPlayers[socketId]) {
-        return;
-    }
-
-    const wasHost = lobbyPlayers[socketId].isHost;
-
-    delete lobbyPlayers[socketId];
-
-    const remainingIds = Object.keys(lobbyPlayers);
-
-    if (wasHost && remainingIds.length > 0) {
-
-        lobbyPlayers[remainingIds[0]].isHost = true;
-    }
-
-    io.to('multiRoom').emit(
-        'updateLobby',
-        Object.values(lobbyPlayers)
-    );
-}
 
 // --- GESTION DES BOTS ---
 setInterval(() => {
@@ -246,17 +340,21 @@ setInterval(() => {
         }
     }
 
-    // Bots de la partie multijoueur
-    if (multiGame.isRunning && !multiGame.isGameOver) {
+    // Bots des salons multijoueurs
+    for (const room of rooms.values()) {
 
-        const hasBots = Object.values(multiGame.players)
-            .some(p => p.isBot && p.isAlive);
+        const game = room.game;
 
-        if (hasBots) {
-            updateBots(multiGame);
+        if (game.isRunning && !game.isGameOver) {
+
+            const hasBots = Object.values(game.players)
+                .some(p => p.isBot && p.isAlive);
+
+            if (hasBots) {
+                updateBots(game);
+            }
         }
     }
-
 }, 500);
 
 // --- DÉMARRAGE DU SERVEUR ---

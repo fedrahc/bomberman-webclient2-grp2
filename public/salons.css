@@ -1,0 +1,145 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    color: #eef0f6;
+    background: radial-gradient(ellipse at center, #202230, #14151e 75%);
+}
+
+.panel {
+    width: min(100%, 430px);
+    padding: 32px;
+    border: 1px solid #343743;
+    border-radius: 16px;
+    background: #171923;
+    box-shadow: 0 16px 40px #0004;
+    text-align: center;
+}
+
+h1 {
+    color: #ff4058;
+    font-size: 28px;
+    margin: 0 0 20px;
+}
+
+h2 {
+    font-size: 16px;
+    margin-top: 24px;
+}
+
+p,
+small {
+    color: #aeb8cb;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+small {
+    display: block;
+    margin: 10px 0;
+}
+
+.button,
+button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    border: 0;
+    border-radius: 7px;
+    background: #343b45;
+    color: white;
+    text-decoration: none;
+    font: bold 14px Arial, sans-serif;
+    cursor: pointer;
+}
+
+.primary {
+    background: #ff4058;
+}
+
+.button:hover,
+button:not(:disabled):hover {
+    filter: brightness(1.15);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+input[type=text] {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 14px;
+    border: 1px solid #343743;
+    border-radius: 8px;
+    background: #101117;
+    color: white;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 22px;
+    letter-spacing: 5px;
+}
+
+.room-code {
+    padding: 18px;
+    border: 1px dashed #ff4058;
+    border-radius: 8px;
+    font-size: 30px;
+    letter-spacing: 6px;
+    font-weight: bold;
+    color: #ff4058;
+}
+
+.player,
+.bots {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: #222432;
+    border: 1px solid #343743;
+    border-radius: 7px;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.bots {
+    justify-content: flex-start;
+    margin: 15px 0;
+    text-align: left;
+}
+
+input[type=checkbox] {
+    accent-color: #ff4058;
+}
+
+section {
+    display: none;
+}
+
+#menu {
+    display: block;
+}
+
+section:target {
+    display: block;
+}
+
+body:has(#create:target, #join:target) #menu {
+    display: none;
+}
+
+:focus-visible {
+    outline: 2px solid #ff8797;
+    outline-offset: 3px;
+}

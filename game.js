@@ -22,8 +22,9 @@ const spawnPositions = [
 const colors = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502'];
 
 class Game {
-  constructor(io) {
+  constructor(io, roomCode = null) {
     this.io = io;
+    this.roomCode = roomCode;
     this.mode = null;
     this.isRunning = false;
     this.isGameOver = false;
@@ -162,7 +163,7 @@ class Game {
       const human = Object.values(this.players).find(p => !p.isBot);
       if (human) this.io.to(human.id).emit(event, data);
     } else {
-      this.io.to('multiRoom').emit(event, data);
+      this.io.to(this.roomCode).emit(event, data);
     }
   }
 
