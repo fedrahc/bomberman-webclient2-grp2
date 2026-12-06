@@ -90,7 +90,7 @@
   <!-- 2. PAGE D'ATTENTE MULTIJOUEUR (LOBBY) -->
   <div id="lobby-screen" class="screen hidden">
     <div class="menu-box lobby-box">
-      <h1>👥 Salon d'attente</h1>
+      <h1>Salon d'attente</h1>
       <p id="lobby-status">En attente de joueurs (2 à 4 joueurs)...</p>
       <ul id="lobby-player-list" class="styled-list"></ul>
 
@@ -98,13 +98,13 @@
       <div id="host-bot-option" class="bot-option-box hidden">
         <label class="checkbox-label">
           <input type="checkbox" id="chk-fill-bots" checked>
-          <span>🤖 Compléter les places vides avec des bots (jusqu'à 4)</span>
+          <span> Compléter les places vides avec des bots (jusqu'à 4)</span>
         </label>
       </div>
 
       <div class="menu-buttons">
-        <button id="btn-launch-multi" class="btn primary hidden">🚀 Lancer la partie</button>
-        <button id="btn-lobby-back" class="btn secondary">⬅️ Retour au menu</button>
+        <button id="btn-launch-multi" class="btn primary btn-menu hidden">Lancer la partie</button>
+        <button id="btn-lobby-back" class="btn secondary btn-menu">Retour au menu</button>
       </div>
     </div>
   </div>
@@ -134,6 +134,11 @@
 
     <main id="game-main">
       <div id="game-container">
+        <!-- Miradors décoratifs dans les 4 coins -->
+        <div class="mirador mirador-hg" aria-hidden="true"></div>
+        <div class="mirador mirador-hd" aria-hidden="true"></div>
+        <div class="mirador mirador-bg" aria-hidden="true"></div>
+        <div class="mirador mirador-bd" aria-hidden="true"></div>
         <canvas id="gameCanvas" width="440" height="440"></canvas>
       </div>
     </main>
@@ -159,8 +164,8 @@
       </div>
 
       <div class="menu-buttons">
-        <button id="btn-restart-match" class="btn primary">🔄 Relancer une manche</button>
-        <button id="btn-gameover-menu" class="btn secondary">🏠 Retour au menu principal</button>
+        <button id="btn-restart-match" class="btn primary">Relancer une manche</button>
+        <button id="btn-gameover-menu" class="btn secondary">Retour au menu principal</button>
       </div>
     </div>
   </div>

@@ -208,6 +208,14 @@ input[type="range"] {
   font-size: 2.6rem;
   font-weight: normal;
   letter-spacing: 3px;
+   text-transform: uppercase;
+  /* Bouton pixel désactivé (ex. « Lancer la partie » quand il manque des joueurs) */
+ .btn.btn-menu:disabled,
+ .btn.btn-menu:disabled:hover {
+  filter: grayscale(1) brightness(0.7);
+  cursor: not-allowed;
+  transform: none;
+}
 }
 
 /* Logo tampon du menu */
@@ -547,3 +555,20 @@ canvas {
   pointer-events: none;
   z-index: 1;
 }
+
+/* Miradors dans les coins de la grille */
+.mirador {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  z-index: 2;
+  pointer-events: none;
+  /* Toit sombre, bande orange, fenêtre éclairée */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' shape-rendering='crispEdges'><rect width='40' height='40' fill='%231f2937'/><rect x='2' y='2' width='36' height='36' fill='%233a4252'/><rect x='2' y='2' width='36' height='15' fill='%23596276'/><rect x='2' y='2' width='36' height='4' fill='%23ea580c'/><rect x='9' y='21' width='22' height='11' fill='%23fef3c7'/><rect x='19' y='21' width='2' height='11' fill='%233a4252'/><rect x='9' y='26' width='22' height='1' fill='%233a4252'/></svg>");
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+}
+
+.mirador-hg { top: -4px;    left: -4px; }
+.mirador-hd { top: -4px;    right: -4px; }
+.mirador-bg { bottom: -4px; left: -4px; }
+.mirador-bd { bottom: -4px; right: -4px; }
