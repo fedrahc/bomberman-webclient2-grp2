@@ -347,6 +347,9 @@ input[type="text"]:focus {
 #game-screen {
   justify-content: flex-start;
   align-items: stretch;
+  /* Fond uni pendant le jeu (pas de grillage), pour laisser la grille ressortir */
+  background-image: none;
+  background-color: var(--bg-page);
 }
 
 #sidebar {
