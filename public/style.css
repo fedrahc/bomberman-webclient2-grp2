@@ -179,11 +179,15 @@ input[type="range"] {
 .menu-box {
   background: var(--bg-box);
   padding: 35px;
-  border-radius: 16px;
-  border: 2px solid var(--border);
+  border-radius: 0;
+  border: none;
+  /* Coins en escalier (style pixel) */
+  clip-path: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px,
+                     100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px),
+                     calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px));
   text-align: center;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
-  display: flex;
+  box-shadow: inset 0 4px 0 #2e3d66, inset 4px 0 0 #2a3860,
+              inset 0 -6px 0 #0f1730, inset -4px 0 0 #111a33;  display: flex;
   flex-direction: column;
   gap: 16px;
   width: 400px;
@@ -267,11 +271,11 @@ input[type="text"]:focus {
 }
 
 .btn.primary {
-  background-color: var(--primary-hover);
+  background-color: var(--primary);
   color: var(--text-on-primary);
 }
 .btn.primary:hover {
-  background-color: #ff6b81;
+  background-color: var(--primary-hover);
 }
 .btn.primary:disabled {
   background-color: #57606f;
@@ -415,4 +419,47 @@ canvas {
 
 #final-score-table tr:last-child td {
   border-bottom: none;
+}
+
+
+/* Boutons du menu : style pixel 3D (coins en escalier) */
+.btn.btn-menu {
+  font-family: 'Anton', sans-serif;
+  font-size: 20px;
+  font-weight: normal;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 12px 10px 15px;
+  border: none;
+  border-radius: 0;
+  clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px,
+                     100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+                     calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+  transition: transform 0.08s, filter 0.1s;
+}
+
+/* Bouton principal : orange avec reflet en haut et ombre en bas */
+.btn.btn-menu.primary,
+.btn.btn-menu.primary:hover {
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+  box-shadow: inset 0 3px 0 #fb8a45, inset 0 -6px 0 #9a3a08;
+}
+
+/* Bouton secondaire : gris béton */
+.btn.btn-menu.secondary,
+.btn.btn-menu.secondary:hover {
+  background-color: #6c7587;
+  color: var(--bg-page);
+  box-shadow: inset 0 3px 0 #8f98aa, inset 0 -6px 0 #444c5c;
+}
+
+/* Au survol, le bouton s'éclaircit */
+.btn.btn-menu:hover {
+  filter: brightness(1.1);
+}
+
+/* Au clic, le bouton s'enfonce */
+.btn.btn-menu:active {
+  transform: translateY(3px);
 }
