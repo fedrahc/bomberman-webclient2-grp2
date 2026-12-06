@@ -6,10 +6,12 @@ const TILE_SIZE = 40;
 const sprites = {
   floor: new Image(),
   wall: new Image(),
+  pillar: new Image(),
   bars: new Image()
 };
 sprites.floor.src = 'assets/floor.png';
-sprites.wall.src = 'assets/wall.png';
+sprites.wall.src = 'assets/wall.png';      // mur d'enceinte (extérieur)
+sprites.pillar.src = 'assets/pillar.png';  // piliers en béton (intérieur)
 sprites.bars.src = 'assets/bars.png';
 
 
@@ -29,8 +31,12 @@ function renderGame(state) {
       ctx.drawImage(sprites.floor, x, y, TILE_SIZE, TILE_SIZE);
 
       // Puis le mur ou les barreaux par-dessus
-      if (state.map[r][c] === 1) {
-        ctx.drawImage(sprites.wall, x, y, TILE_SIZE, TILE_SIZE);
+           if (state.map[r][c] === 1) {
+        // Un mur sur le bord de la carte = mur d'enceinte, sinon = pilier intérieur
+              const auBord = r === 0 || c === 0 ||
+                       r === state.map.length - 1 || c === state.map[r].length - 1;
+              const image = auBord ? sprites.wall : sprites.pillar;
+              ctx.drawImage(image, x, y, TILE_SIZE, TILE_SIZE);
       } else if (state.map[r][c] === 2) {
         ctx.drawImage(sprites.bars, x, y, TILE_SIZE, TILE_SIZE);
       }
