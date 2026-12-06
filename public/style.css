@@ -160,8 +160,12 @@ input[type="range"] {
 .bot-option-box {
   background: var(--bg-card);
   padding: 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
+   border-radius: 0;
+   border: none;
+   box-shadow: inset 0 0 0 1px var(--border), inset 0 -3px 0 #0f1730;
+   clip-path: polygon(0 3px, 3px 3px, 3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px,
+                     100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px),
+                     calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px));
 }
 
 .checkbox-label {
@@ -321,9 +325,14 @@ input[type="text"]:focus {
   justify-content: space-between;
   padding: 10px 14px;
   background: var(--bg-card);
-  border-radius: 8px;
   font-size: 0.9rem;
-  border: 1px solid var(--border);
+    border-radius: 0;
+   border: none;
+  /* Case pixel : contour fin + ombre en bas */
+   box-shadow: inset 0 0 0 1px var(--border), inset 0 -3px 0 #0f1730;
+   clip-path: polygon(0 3px, 3px 3px, 3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px,
+                     100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px),
+                     calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px));
 }
 
 .player-dot {
