@@ -216,6 +216,8 @@ input[type="range"] {
 .logo-tampon {
   width: 260px;
   height: auto;
+  /* Légèrement penché, comme un vrai coup de tampon */
+  transform: rotate(-3deg);
 }
 
 .logo-tampon .encre {
