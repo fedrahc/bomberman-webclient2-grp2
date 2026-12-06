@@ -128,5 +128,43 @@ function renderGame(state) {
       ctx.stroke();
       ctx.lineWidth = 1;
     }
+
+   
+    
   });
+
+    // 6. Projecteur du mirador (en haut à droite) qui balaie la cour
+  const t = Date.now();
+  const origX = canvas.width;                     // coin haut droit, là où est le mirador
+  const origY = 0;
+  const longueur = canvas.width * 1.1;
+  const angle = Math.PI * 0.75 + Math.sin(t / 1800) * 0.4;  // vise vers le bas à gauche et balaie
+  const ouverture = 0.14;                          // largeur du faisceau
+
+  // Le faisceau : un cône qui s'estompe en s'éloignant du mirador
+  const faisceau = ctx.createRadialGradient(origX, origY, 10, origX, origY, longueur);
+  faisceau.addColorStop(0, 'rgba(254, 243, 199, 0.28)');
+  faisceau.addColorStop(1, 'rgba(254, 243, 199, 0)');
+
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';       // la lumière éclaircit ce qui est dessous
+  ctx.fillStyle = faisceau;
+  ctx.beginPath();
+  ctx.moveTo(origX, origY);
+  ctx.arc(origX, origY, longueur, angle - ouverture, angle + ouverture);
+  ctx.closePath();
+  ctx.fill();
+
+  // La tache éclairée au sol, au bout du faisceau
+  const lumX = origX + Math.cos(angle) * longueur * 0.7;
+  const lumY = origY + Math.sin(angle) * longueur * 0.7;
+  const rayon = TILE_SIZE * 1.4;
+  const tache = ctx.createRadialGradient(lumX, lumY, 4, lumX, lumY, rayon);
+  tache.addColorStop(0, 'rgba(254, 243, 199, 0.30)');
+  tache.addColorStop(1, 'rgba(254, 243, 199, 0)');
+  ctx.fillStyle = tache;
+  ctx.beginPath();
+  ctx.ellipse(lumX, lumY, rayon, rayon * 0.75, angle, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
 }
