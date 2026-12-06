@@ -352,8 +352,11 @@ input[type="text"]:focus {
 #sidebar {
   width: 320px;
   background-color: var(--bg-box);
-  border-right: 2px solid var(--border);
   padding: 20px;
+  border-right: none;
+  box-shadow: inset -4px 0 0 #0f1730;
+  /* Barre de défilement aux couleurs du jeu */
+  scrollbar-color: var(--border) var(--bg-box);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -361,16 +364,22 @@ input[type="text"]:focus {
 }
 
 #sidebar h2 {
-  font-size: 1.6rem;
-  color: var(--primary-hover);
+  font-family: 'Anton', sans-serif;
+  font-size: 1.8rem;
+  font-weight: normal;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--primary);
   text-align: center;
 }
-
 .card {
   background-color: var(--bg-card);
-  border-radius: 10px;
   padding: 12px 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px var(--border), inset 0 -4px 0 #0f1730;
+  clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px,
+                     100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+                     calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
 }
 
 .card h3 {
@@ -379,11 +388,17 @@ input[type="text"]:focus {
   color: var(--text-muted);
   border-bottom: 1px solid var(--border);
   padding-bottom: 4px;
+  font-family: 'Anton', sans-serif;
+  font-weight: normal;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
 #timer-display {
-  font-size: 1.5rem;
-  font-weight: bold;
+  font-family: 'Anton', sans-serif;
+  font-size: 2rem;
+  font-weight: normal;
+  letter-spacing: 2px;
   color: var(--primary-hover);
   text-align: center;
 }
