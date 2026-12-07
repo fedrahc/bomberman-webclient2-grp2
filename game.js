@@ -1,3 +1,5 @@
+const { randomUUID } = require('node:crypto');
+
 const baseMap = [
   [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
   [1, 0, 0, 2, 2, 2, 2, 2, 0, 0, 1],
@@ -22,7 +24,8 @@ const spawnPositions = [
 const colors = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502'];
 
 class Game {
-  constructor(io) {
+  constructor(io, saveRound) {
+    this.saveRound = saveRound;
     this.io = io;
     this.mode = null;
     this.isRunning = false;
@@ -119,6 +122,10 @@ class Game {
   }
 
   startMatch(targetSocketId = null) {
+    this.roundId = randomUUID();
+    this.roundParticipants = Object.values(this.players).map(player => ({
+      pseudo: player.name, isBot: player.isBot
+    }));
     this.isRunning = true;
     this.isGameOver = false;
     this.map = JSON.parse(JSON.stringify(baseMap));
@@ -291,16 +298,32 @@ class Game {
         this.scores[winner.id] = (this.scores[winner.id] || 0) + 1;
         message = `🏆 Victoire de ${winner.name} !`;
       }
-      this.triggerGameOver(message);
+      this.triggerGameOver(message, winner);
     }
   }
 
-  triggerGameOver(message) {
+  triggerGameOver(message, winner = null) {
+    if (!this.isRunning) return;
     this.isGameOver = true;
     this.isRunning = false;
     if (this.timerInterval) clearInterval(this.timerInterval);
 
+    const roundResult = {
+      roundId: this.roundId,
+      endedAt: new Date(),
+      mode: this.mode,
+      participants: this.roundParticipants,
+      winner: winner ? { pseudo: winner.name, isBot: winner.isBot } : null,
+      rankedWinner: this.mode === 'multi' && winner && !winner.isBot ? winner.name : null
+    };
+
+    if (this.saveRound) {
+      this.saveRound(roundResult).catch(error => {
+        console.error('Échec de sauvegarde de la manche', roundResult.roundId, error.message);
+      });
+    }
     this.emitToGame('gameOver', {
+      roundResult,
       winnerMessage: message,
       players: this.players,
       scores: this.scores
