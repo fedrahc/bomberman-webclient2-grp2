@@ -2,17 +2,19 @@ const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 const Game = require('./game');
+const { connectDatabase, saveRound } = require('./database');
 const { updateBots } = require('./bot');
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
+app.use('/api', require('./scores'));
 app.use(express.static('public'));
 
 // Gestion des parties
 const soloGames = new Map();
-const multiGame = new Game(io);
+const multiGame = new Game(io, saveRound);
 
 let lobbyPlayers = {};
 
@@ -52,7 +54,7 @@ io.on('connection', (socket) => {
 
         removeSoloGame(socket.id);
 
-        const game = new Game(io);
+        const game = new Game(io, saveRound);
 
         soloGames.set(socket.id, game);
 
@@ -260,7 +262,12 @@ setInterval(() => {
 }, 500);
 
 // --- DÉMARRAGE DU SERVEUR ---
-server.listen(3000, () => {
-
-    console.log('Serveur Bomberman lancé sur http://localhost:3000');
+connectDatabase().then(() => {
+    const port = Number(process.env.PORT || 3000);
+    server.listen(port, () => {
+        console.log(`MongoDB connecté. Serveur Bomberman lancé sur http://localhost:${server.address().port}`);
+    });
+}).catch(() => {
+    console.error('Connexion à MongoDB impossible. Vérifiez MONGODB_URI ou lancez docker compose up -d mongodb.');
+    process.exit(1);
 });
