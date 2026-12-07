@@ -342,23 +342,39 @@ canvas {
   border: 1px solid #2f3640;
 }
 
-#final-score-table {
+.scoreboard-container table {
   width: 100%;
   border-collapse: collapse;
 }
 
-#final-score-table th, #final-score-table td {
+.scoreboard-container table th, .scoreboard-container table td {
   padding: 10px;
   text-align: left;
   border-bottom: 1px solid #2f3640;
 }
 
-#final-score-table th {
+.scoreboard-container table th {
   color: #a4b0be;
   font-size: 0.85rem;
   text-transform: uppercase;
 }
 
-#final-score-table tr:last-child td {
+.scoreboard-container table tr:last-child td {
   border-bottom: none;
+}
+
+.score-link {
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.scores-page .menu-box {
+  max-width: 95vw;
+  max-height: 95vh;
+}
+
+.scores-page .scoreboard-container {
+  overflow: auto;
+  overflow-wrap: anywhere;
 }

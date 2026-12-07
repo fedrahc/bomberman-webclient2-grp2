@@ -26,6 +26,8 @@ deux démarrages. Seule une victoire humaine en multijoueur crédite un pseudo.
 
 ## API du classement
 
+Depuis le menu du jeu, ouvrir « Classement multijoueur » pour consulter les victoires cumulées par pseudo. La page est aussi accessible à l’adresse `/scores.html`.
+
 `GET /api/scores` renvoie les pseudos ayant gagné au moins une manche multijoueur.
 Ils sont triés par nombre de victoires décroissant, puis par pseudo en cas d’égalité.
 Deux pseudos identiques partagent la même ligne. Exemple de réponse :
