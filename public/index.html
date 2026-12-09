@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
    <title>Bomberman</title>
@@ -8,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
   <!-- BOUTON PARAMÈTRES FIXE EN HAUT À GAUCHE -->
@@ -95,6 +97,11 @@
     <div class="barbeles" aria-hidden="true"></div>
     <div class="menu-box lobby-box">
       <h1>Salon d'attente</h1>
+      <p>Partagez ce code avec vos amis :</p>
+
+      <div id="room-code-display" style="font-size: 32px; font-weight: bold; color: #FFD700; letter-spacing: 5px;">
+        ------
+      </div>
       <p id="lobby-status">En attente de joueurs (2 à 4 joueurs)...</p>
       <ul id="lobby-player-list" class="styled-list"></ul>
 
@@ -153,7 +160,7 @@
     <div class="menu-box gameover-box">
       <h1 id="gameover-title">🏆 Victoire !</h1>
       <p id="gameover-subtitle">Classement et scores de la session :</p>
-      
+
       <div class="scoreboard-container">
         <table id="final-score-table">
           <thead>
@@ -178,4 +185,5 @@
   <script src="render.js"></script>
   <script src="client.js"></script>
 </body>
+
 </html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bomberman — Salons multijoueurs</title>
+    <link rel="stylesheet" href="salons.css">
+</head>
+
+<body>
+    <main class="panel">
+        <section id="menu">
+            <h1>💣 Bomberman SNES</h1>
+            <p>Salon multijoueur</p>
+            <button id="btnCreateRoom" class="button primary">
+                Créer un salon
+            </button>
+            <a class="button" href="#join">Rejoindre un salon</a>
+            <a class="button" href="index.html">Retour au menu principal</a>
+        </section>
+        <section id="create">
+            <h1>👥 Salon d'attente</h1>
+            <p>Partagez le code avec vos amis</p>
+            <div class="room-code">AB12CD</div>
+            <small>Code fictif — aperçu de l'interface</small>
+            <h2>Joueurs (1/4)</h2>
+            <div class="player"><span>Joueur 1 (Vous)</span><span>👑 Hôte</span></div>
+            <p>En attente de joueurs...</p>
+            <label class="bots"><input type="checkbox" checked> Compléter avec des bots</label>
+            <button class="primary" disabled>Lancer la partie</button>
+            <a class="button" href="#menu">Retour</a>
+        </section>
+        <section id="join">
+            <h1>Rejoindre un salon</h1>
+            <p>Entrez le code communiqué par votre ami.</p>
+            <label for="code">Code du salon</label>
+            <input id="code" type="text" maxlength="6" placeholder="AB12CD" autocomplete="off" spellcheck="false">
+            <button id="btnJoinRoom" class="primary">
+                Rejoindre
+            </button>
+            <a class="button" href="#menu">Retour</a>
+        </section>
+    </main>
+    <script src="salons.js"></script>
+</body>
+
+</html>
