@@ -3,8 +3,11 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Bomberman SNES Deluxe</title>
+   <title>Bomberman</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -58,26 +61,42 @@
 
   <!-- 1. MENU PRINCIPAL -->
   <div id="menu-screen" class="screen">
+        <!-- Rouleau de barbelés en haut de l'écran (décoratif) -->
+    <div class="barbeles" aria-hidden="true"></div>
     <div class="menu-box">
-      <h1>💣 Bomberman SNES</h1>
-      <p>Entrez votre pseudo pour le multijoueur :</p>
+<!-- Logo tampon (nom provisoire) -->
+      <div class="logo">
+        <svg class="logo-tampon" viewBox="0 0 250 100" role="img" aria-label="Cavale">
+          <defs>
+            <!-- Effet d'encre usée du tampon -->
+            <filter id="usure" x="-5%" y="-5%" width="110%" height="110%">              <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="2" seed="7" result="bruit"/>
+              <feColorMatrix in="bruit" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -12 9.2" result="trous"/>
+              <feComposite in="SourceGraphic" in2="trous" operator="in"/>
+            </filter>
+          </defs>
+          <g filter="url(#usure)">
+            <rect class="encre" x="6" y="6" width="238" height="88" rx="6" stroke-width="7"/>
+            <rect class="encre" x="17" y="17" width="216" height="66" rx="3" stroke-width="3"/>
+            <text x="125" y="70" text-anchor="middle" font-size="40" letter-spacing="3">BOMBERMAN</text>          </g>
+        </svg>
+      </div>
+            <p>Entrez votre pseudo pour le multijoueur :</p>
       <input type="text" id="player-name-input" placeholder="Votre pseudo (ex: BomberMan)" maxlength="15">
       <div class="menu-buttons">
-        <button id="btn-solo" class="btn primary">Mode Solo (vs 3 Bots)</button>
-        <button id="btn-multi" class="btn secondary">Salon Multijoueur</button>
+        <button id="btn-solo" class="btn primary btn-menu">Jouer en solo</button>
+        <button id="btn-multi" class="btn secondary btn-menu">Multijoueur</button>
       </div>
     </div>
   </div>
 
   <!-- 2. PAGE D'ATTENTE MULTIJOUEUR (LOBBY) -->
   <div id="lobby-screen" class="screen hidden">
+        <!-- Rouleau de barbelés en haut de l'écran (décoratif) -->
+    <div class="barbeles" aria-hidden="true"></div>
+        <!-- Rouleau de barbelés en haut de l'écran (décoratif) -->
+    <div class="barbeles" aria-hidden="true"></div>
     <div class="menu-box lobby-box">
       <h1>👥 Salon d'attente</h1>
-      <p>Partagez ce code avec vos amis :</p>
-
-      <div id="room-code-display" style="font-size: 32px; font-weight: bold; color: #FFD700; letter-spacing: 5px;">
-        ------
-      </div>
       <p id="lobby-status">En attente de joueurs (2 à 4 joueurs)...</p>
       <ul id="lobby-player-list" class="styled-list"></ul>
 
@@ -85,13 +104,13 @@
       <div id="host-bot-option" class="bot-option-box hidden">
         <label class="checkbox-label">
           <input type="checkbox" id="chk-fill-bots" checked>
-          <span>🤖 Compléter les places vides avec des bots (jusqu'à 4)</span>
+          <span> Compléter les places vides avec des bots (jusqu'à 4)</span>
         </label>
       </div>
 
       <div class="menu-buttons">
-        <button id="btn-launch-multi" class="btn primary hidden">🚀 Lancer la partie</button>
-        <button id="btn-lobby-back" class="btn secondary">⬅️ Retour au menu</button>
+        <button id="btn-launch-multi" class="btn primary btn-menu hidden">Lancer la partie</button>
+        <button id="btn-lobby-back" class="btn secondary btn-menu">Retour au menu</button>
       </div>
     </div>
   </div>
@@ -99,7 +118,7 @@
   <!-- 3. ÉCRAN DE JEU -->
   <div id="game-screen" class="screen hidden">
     <aside id="sidebar" style="padding-top: 60px;">
-      <h2>💣 Bomberman</h2>
+      <h2>Bomberman</h2>
       <div class="card timer-card">
         <h3>Temps Restant</h3>
         <p id="timer-display">03:00</p>
@@ -121,6 +140,11 @@
 
     <main id="game-main">
       <div id="game-container">
+        <!-- Miradors décoratifs dans les 4 coins -->
+        <div class="mirador mirador-hg" aria-hidden="true"></div>
+        <div class="mirador mirador-hd" aria-hidden="true"></div>
+        <div class="mirador mirador-bg" aria-hidden="true"></div>
+        <div class="mirador mirador-bd" aria-hidden="true"></div>
         <canvas id="gameCanvas" width="440" height="440"></canvas>
       </div>
     </main>
@@ -146,8 +170,8 @@
       </div>
 
       <div class="menu-buttons">
-        <button id="btn-restart-match" class="btn primary">🔄 Relancer une manche</button>
-        <button id="btn-gameover-menu" class="btn secondary">🏠 Retour au menu principal</button>
+         <button id="btn-restart-match" class="btn primary btn-menu">Relancer une manche</button>
+        <button id="btn-gameover-menu" class="btn secondary btn-menu">Retour au menu</button>
       </div>
     </div>
   </div>

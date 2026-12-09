@@ -1,3 +1,26 @@
+/* Palette du jeu : bleu nuit + orange (orange = prisonniers, bleu = policiers) */
+:root {
+  /* Fonds */
+  --bg-page: #0b1226;
+  --bg-box: #131d38;
+  --bg-card: #1c2849;
+  --border: #26355c;
+
+  /* Couleurs principales */
+   --primary: #ea580c;
+  --primary-hover: #f97316;
+  --accent: #4e71f1;
+
+  /* Texte */
+  --text: #fef9f2;
+  --text-muted: #a8b3cf;
+  --text-on-primary: #1b1202;
+
+  /* États */
+  --success: #22c55e;
+  --danger: #ef4444;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -5,8 +28,8 @@
 }
 
 body {
-  background-color: #0f1016;
-  color: #f1f2f6;
+   background-color: var(--bg-page);
+  color: var(--text);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   height: 100vh;
   overflow: hidden;
@@ -18,8 +41,13 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: radial-gradient(circle, #222436 0%, #0f1016 100%);
-}
+  /* Grillage discret par-dessus le dégradé bleu nuit */
+  background-color: var(--bg-page);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(156, 163, 175, 0.05) 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(-45deg, rgba(156, 163, 175, 0.05) 0 1px, transparent 1px 18px),
+    radial-gradient(circle, var(--bg-box) 0%, var(--bg-page) 100%);
+  }
 
 .screen.hidden, .hidden {
   display: none !important;
@@ -31,9 +59,9 @@ body {
   top: 15px;
   left: 15px;
   z-index: 1000;
-  background: #222436;
-  color: #f1f2f6;
-  border: 2px solid #2f3640;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 2px solid var(--border);
   padding: 8px 14px;
   border-radius: 8px;
   font-weight: bold;
@@ -43,8 +71,8 @@ body {
 }
 
 .settings-corner-btn:hover {
-  background: #2f3640;
-  border-color: #ff4757;
+  background: var(--border);
+  border-color: var(--primary-hover);
 }
 
 /* Modale des Paramètres */
@@ -67,16 +95,16 @@ body {
 }
 
 .settings-box h2 {
-  color: #ff4757;
+  color: var(--primary-hover);
   text-align: center;
   margin-bottom: 5px;
 }
 
 .setting-section {
-  background: #1e1f2e;
+  background: var(--bg-card);
   padding: 15px;
   border-radius: 10px;
-  border: 1px solid #2f3640;
+  border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -84,17 +112,17 @@ body {
 
 .setting-section h3 {
   font-size: 1rem;
-  color: #f1f2f6;
+  color: var(--text);
 }
 
 .hint-text {
   font-size: 0.8rem !important;
-  color: #a4b0be;
+  color: var(--text-muted);
 }
 
 input[type="range"] {
   width: 100%;
-  accent-color: #ff4757;
+  accent-color: var(--primary-hover);
   cursor: pointer;
 }
 
@@ -112,9 +140,9 @@ input[type="range"] {
 }
 
 .keybind-btn {
-  background: #0f1016;
-  color: #ffa502;
-  border: 1px solid #2f3640;
+  background: var(--bg-page);
+  color: var(--primary);
+  border: 1px solid var(--border);
   padding: 6px 12px;
   border-radius: 6px;
   min-width: 110px;
@@ -123,17 +151,21 @@ input[type="range"] {
 }
 
 .keybind-btn.listening {
-  background: #ff4757;
+  background: var(--primary-hover);
   color: white;
   border-color: white;
 }
 
 /* Option Bots dans le Lobby */
 .bot-option-box {
-  background: #1e1f2e;
+  background: var(--bg-card);
   padding: 12px;
-  border-radius: 8px;
-  border: 1px solid #2f3640;
+   border-radius: 0;
+   border: none;
+   box-shadow: inset 0 0 0 1px var(--border), inset 0 -3px 0 #0f1730;
+   clip-path: polygon(0 3px, 3px 3px, 3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px,
+                     100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px),
+                     calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px));
 }
 
 .checkbox-label {
@@ -142,25 +174,29 @@ input[type="range"] {
   gap: 10px;
   font-size: 0.9rem;
   cursor: pointer;
-  color: #dfe4ea;
+  color: var(--text);
 }
 
 .checkbox-label input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: #ff4757;
+  accent-color: var(--primary-hover);
   cursor: pointer;
 }
 
 /* Boîtes centrales */
 .menu-box {
-  background: #181925;
+  background: var(--bg-box);
   padding: 35px;
-  border-radius: 16px;
-  border: 2px solid #2f3640;
+  border-radius: 0;
+  border: none;
+  /* Coins en escalier (style pixel) */
+  clip-path: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px,
+                     100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px),
+                     calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px));
   text-align: center;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
-  display: flex;
+  box-shadow: inset 0 4px 0 #2e3d66, inset 4px 0 0 #2a3860,
+              inset 0 -6px 0 #0f1730, inset -4px 0 0 #111a33;  display: flex;
   flex-direction: column;
   gap: 16px;
   width: 400px;
@@ -171,28 +207,65 @@ input[type="range"] {
 }
 
 .menu-box h1 {
-  color: #ff4757;
-  font-size: 2rem;
+  color: var(--primary);
+  font-family: 'Anton', sans-serif;
+  font-size: 2.6rem;
+  font-weight: normal;
+  letter-spacing: 3px;
+   text-transform: uppercase;
+  /* Bouton pixel désactivé (ex. « Lancer la partie » quand il manque des joueurs) */
+ .btn.btn-menu:disabled,
+ .btn.btn-menu:disabled:hover {
+  filter: grayscale(1) brightness(0.7);
+  cursor: not-allowed;
+  transform: none;
+}
 }
 
+/* Logo tampon du menu */
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-tampon {
+  width: 260px;
+  height: auto;
+  /* Légèrement penché, comme un vrai coup de tampon */
+  transform: rotate(-3deg);
+}
+
+.logo-tampon .encre {
+  fill: none;
+  stroke: var(--primary);
+}
+
+.logo-tampon text {
+  fill: var(--primary);
+  font-family: 'Anton', sans-serif;
+}
+
+
 .menu-box p {
-  color: #a4b0be;
+  color: var(--text-muted);
   font-size: 0.95rem;
 }
 
 input[type="text"] {
   padding: 12px;
   border-radius: 8px;
-  border: 2px solid #2f3640;
-  background: #0f1016;
-  color: white;
+  border: 2px solid var(--border);
+  background: var(--bg-page);
+  color: var(--text);
   font-size: 1rem;
   text-align: center;
   outline: none;
 }
 
 input[type="text"]:focus {
-  border-color: #ff4757;
+  border-color: var(--primary-hover);
 }
 
 .menu-buttons {
@@ -217,11 +290,11 @@ input[type="text"]:focus {
 }
 
 .btn.primary {
-  background-color: #ff4757;
-  color: white;
+  background-color: var(--primary);
+  color: var(--text-on-primary);
 }
 .btn.primary:hover {
-  background-color: #ff6b81;
+  background-color: var(--primary-hover);
 }
 .btn.primary:disabled {
   background-color: #57606f;
@@ -229,7 +302,7 @@ input[type="text"]:focus {
 }
 
 .btn.secondary {
-  background-color: #2f3640;
+  background-color: var(--border);
   color: white;
 }
 .btn.secondary:hover {
@@ -251,10 +324,15 @@ input[type="text"]:focus {
   align-items: center;
   justify-content: space-between;
   padding: 10px 14px;
-  background: #1e1f2e;
-  border-radius: 8px;
+  background: var(--bg-card);
   font-size: 0.9rem;
-  border: 1px solid #2f3640;
+    border-radius: 0;
+   border: none;
+  /* Case pixel : contour fin + ombre en bas */
+   box-shadow: inset 0 0 0 1px var(--border), inset 0 -3px 0 #0f1730;
+   clip-path: polygon(0 3px, 3px 3px, 3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px,
+                     100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px),
+                     calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px));
 }
 
 .player-dot {
@@ -269,13 +347,19 @@ input[type="text"]:focus {
 #game-screen {
   justify-content: flex-start;
   align-items: stretch;
+  /* Fond uni pendant le jeu (pas de grillage), pour laisser la grille ressortir */
+  background-image: none;
+  background-color: var(--bg-page);
 }
 
 #sidebar {
   width: 320px;
-  background-color: #181925;
-  border-right: 2px solid #2f3640;
+  background-color: var(--bg-box);
   padding: 20px;
+  border-right: none;
+  box-shadow: inset -4px 0 0 #0f1730;
+  /* Barre de défilement aux couleurs du jeu */
+  scrollbar-color: var(--border) var(--bg-box);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -283,36 +367,48 @@ input[type="text"]:focus {
 }
 
 #sidebar h2 {
-  font-size: 1.6rem;
-  color: #ff4757;
+  font-family: 'Anton', sans-serif;
+  font-size: 1.8rem;
+  font-weight: normal;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--primary);
   text-align: center;
 }
-
 .card {
-  background-color: #222436;
-  border-radius: 10px;
+  background-color: var(--bg-card);
   padding: 12px 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px var(--border), inset 0 -4px 0 #0f1730;
+  clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px,
+                     100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+                     calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
 }
 
 .card h3 {
   font-size: 0.9rem;
   margin-bottom: 8px;
-  color: #a4b0be;
-  border-bottom: 1px solid #2f3640;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
   padding-bottom: 4px;
+  font-family: 'Anton', sans-serif;
+  font-weight: normal;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
 #timer-display {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #ff4757;
+  font-family: 'Anton', sans-serif;
+  font-size: 2rem;
+  font-weight: normal;
+  letter-spacing: 2px;
+  color: var(--primary-hover);
   text-align: center;
 }
 
 .controls-card p {
   font-size: 0.8rem;
-  color: #dfe4ea;
+  color: var(--text);
 }
 
 #game-main {
@@ -322,24 +418,40 @@ input[type="text"]:focus {
   align-items: center;
 }
 
+/* Cadre de la grille : une bande de barbelés tout autour */
 #game-container {
+  position: relative;
+  padding: 22px;
+  border: none;
+  border-radius: 0;
+  background-color: var(--bg-page);
+  /* 4 rouleaux de barbelés : haut, bas, gauche, droite */
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='22'><ellipse cx='3.5' cy='11' rx='4' ry='8' fill='none' stroke='%239aa3b5' stroke-width='1.2'/><ellipse cx='10.5' cy='11' rx='4' ry='8' fill='none' stroke='%23596277' stroke-width='1.2'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='22'><ellipse cx='3.5' cy='11' rx='4' ry='8' fill='none' stroke='%239aa3b5' stroke-width='1.2'/><ellipse cx='10.5' cy='11' rx='4' ry='8' fill='none' stroke='%23596277' stroke-width='1.2'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='14'><ellipse cx='11' cy='3.5' rx='8' ry='4' fill='none' stroke='%239aa3b5' stroke-width='1.2'/><ellipse cx='11' cy='10.5' rx='8' ry='4' fill='none' stroke='%23596277' stroke-width='1.2'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='14'><ellipse cx='11' cy='3.5' rx='8' ry='4' fill='none' stroke='%239aa3b5' stroke-width='1.2'/><ellipse cx='11' cy='10.5' rx='8' ry='4' fill='none' stroke='%23596277' stroke-width='1.2'/></svg>");
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  background-position: top left, bottom left, top left, top right;
+  background-size: 14px 22px, 14px 22px, 22px 14px, 22px 14px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-  border-radius: 12px;
-  overflow: hidden;
-  border: 4px solid #2f3640;
 }
 
 canvas {
   display: block;
-  background-color: #191a26;
+  background-color: var(--bg-page);
+  /* agrandir grille*/
+  width: 550px;
+  height: 550px;
+  image-rendering: pixelated;
 }
 
 /* Tableau de fin de partie */
 .scoreboard-container {
-  background: #1e1f2e;
+  background: var(--bg-card);
   border-radius: 10px;
   padding: 10px;
-  border: 1px solid #2f3640;
+  border: 1px solid var(--border);
 }
 
 #final-score-table {
@@ -350,11 +462,11 @@ canvas {
 #final-score-table th, #final-score-table td {
   padding: 10px;
   text-align: left;
-  border-bottom: 1px solid #2f3640;
+  border-bottom: 1px solid var(--border);
 }
 
 #final-score-table th {
-  color: #a4b0be;
+  color: var(--text-muted);
   font-size: 0.85rem;
   text-transform: uppercase;
 }
@@ -362,3 +474,136 @@ canvas {
 #final-score-table tr:last-child td {
   border-bottom: none;
 }
+
+
+/* Boutons du menu : style pixel 3D (coins en escalier) */
+.btn.btn-menu {
+  font-family: 'Anton', sans-serif;
+  font-size: 20px;
+  font-weight: normal;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 12px 10px 15px;
+  border: none;
+  border-radius: 0;
+  clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px,
+                     100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+                     calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+  transition: transform 0.08s, filter 0.1s;
+}
+
+/* Bouton principal : orange avec reflet en haut et ombre en bas */
+.btn.btn-menu.primary,
+.btn.btn-menu.primary:hover {
+  background-color: var(--primary);
+  color: var(--text-on-primary);
+  box-shadow: inset 0 3px 0 #fb8a45, inset 0 -6px 0 #9a3a08;
+}
+
+/* Bouton secondaire : gris béton */
+.btn.btn-menu.secondary,
+.btn.btn-menu.secondary:hover {
+  background-color: #6c7587;
+  color: var(--bg-page);
+  box-shadow: inset 0 3px 0 #8f98aa, inset 0 -6px 0 #444c5c;
+}
+
+/* Au survol, le bouton s'éclaircit */
+.btn.btn-menu:hover {
+  filter: brightness(1.1);
+}
+
+/* Au clic, le bouton s'enfonce */
+.btn.btn-menu:active {
+  transform: translateY(3px);
+}
+
+/* Projecteurs qui balaient le fond du menu */
+#menu-screen,
+#lobby-screen,
+#gameover-screen {
+  position: relative;
+  overflow: hidden;
+}
+
+#menu-screen::before, #menu-screen::after,
+#lobby-screen::before, #lobby-screen::after,
+#gameover-screen::before, #gameover-screen::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(254, 243, 199, 0.14), rgba(254, 243, 199, 0) 70%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+#menu-screen::before,
+#lobby-screen::before,
+#gameover-screen::before {
+  animation: projecteur1 9s ease-in-out infinite alternate;
+}
+
+#menu-screen::after,
+#lobby-screen::after,
+#gameover-screen::after {
+  animation: projecteur2 11s ease-in-out infinite alternate;
+}
+
+@keyframes projecteur1 {
+  from { left: 0%; top: 55%; }
+  to   { left: 65%; top: 5%; }
+}
+
+@keyframes projecteur2 {
+  from { left: 70%; top: 60%; }
+  to   { left: 5%; top: 10%; }
+}
+
+/* Le panneau reste au-dessus de la lumière */
+#menu-screen .menu-box {
+  position: relative;
+  z-index: 1;
+}
+
+/* Pas d'animation si l'utilisateur a réduit les mouvements */
+@media (prefers-reduced-motion: reduce) {
+  #menu-screen::before, #menu-screen::after,
+  #lobby-screen::before, #lobby-screen::after,
+  #gameover-screen::before, #gameover-screen::after {
+    animation: none;
+  }
+}
+
+/* Rouleau de barbelés en haut du menu (motif SVG répété) */
+.barbeles {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 100%;
+  height: 26px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='26'><line x1='0' y1='22' x2='14' y2='22' stroke='%233b4664' stroke-width='2'/><ellipse cx='3.5' cy='13' rx='4' ry='9' fill='none' stroke='%239aa3b5' stroke-width='1.2'/><ellipse cx='10.5' cy='13' rx='4' ry='9' fill='none' stroke='%23596277' stroke-width='1.2'/></svg>");
+  background-repeat: repeat-x;
+  background-size: 14px 26px;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Miradors dans les coins de la grille */
+.mirador {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  z-index: 2;
+  pointer-events: none;
+  /* Toit sombre, bande orange, fenêtre éclairée */
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' shape-rendering='crispEdges'><rect width='40' height='40' fill='%231f2937'/><rect x='2' y='2' width='36' height='36' fill='%233a4252'/><rect x='2' y='2' width='36' height='15' fill='%23596276'/><rect x='2' y='2' width='36' height='4' fill='%23ea580c'/><rect x='9' y='21' width='22' height='11' fill='%23fef3c7'/><rect x='19' y='21' width='2' height='11' fill='%233a4252'/><rect x='9' y='26' width='22' height='1' fill='%233a4252'/></svg>");
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+}
+
+.mirador-hg { top: -4px;    left: -4px; }
+.mirador-hd { top: -4px;    right: -4px; }
+.mirador-bg { bottom: -4px; left: -4px; }
+.mirador-bd { bottom: -4px; right: -4px; }
