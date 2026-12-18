@@ -1,116 +1,86 @@
-# 💣 Prison Bomb — Bomberman Multijoueur
+# 💣 Prison Bomb — Bomberman multijoueur
 
 <p align="center">
-  <strong>Enfermés dans une arène, une seule stratégie : survivre et devenir le dernier joueur en lice !</strong>
+  <strong>Un Bomberman revisité dans un univers de prison, jouable en solo ou entre amis.</strong>
 </p>
 
 <p align="center">
-  🎮 **[JOUER À PRISON BOMB](https://bomberman-webclient2-grp2.onrender.com/)**
+  <a href="https://bomberman-webclient2-grp2.onrender.com/"><strong>🎮 Jouer en ligne</strong></a>
+  ·
+  <a href="https://github.com/fedrahc/bomberman-webclient2-grp2"><strong>📦 Dépôt du projet collectif</strong></a>
 </p>
 
 ---
 
-## 📌 Présentation du projet
+## 📌 Présentation
 
-**Prison Bomb** est un jeu vidéo multijoueur inspiré du célèbre Bomberman, développé collectivement par l'équipe **Bomberman Webclient 2 – Groupe 2**.
+**Prison Bomb** est un jeu inspiré de Bomberman, développé dans le cadre du projet collaboratif **Bomberman Webclient 2 – Groupe 2**. Le joueur évolue dans une arène sur le thème de la prison et doit utiliser ses bombes, se déplacer stratégiquement et récupérer des bonus pour prendre l'avantage sur ses adversaires.
 
-Plongés dans un univers carcéral, les joueurs doivent se déplacer dans une arène, poser des bombes, détruire les obstacles et éliminer leurs adversaires pour remporter la partie.
+Le jeu propose une expérience en temps réel avec un mode solo contre des bots et un mode multijoueur permettant de jouer jusqu'à quatre participants.
 
-Le projet propose une expérience de jeu en temps réel, avec un mode solo contre des bots et un mode multijoueur permettant de jouer entre amis grâce à des salons privés.
+> **Le jeu est accessible en ligne :** [bomberman-webclient2-grp2.onrender.com](https://bomberman-webclient2-grp2.onrender.com/)
 
-Notre objectif est de proposer un jeu accessible, dynamique et convivial, tout en mettant en pratique nos compétences en développement web, programmation JavaScript, communication temps réel et gestion des données.
+## ✨ Fonctionnalités
 
-## ✨ Fonctionnalités principales
+- **Mode solo** : affronter des bots contrôlés par le jeu.
+- **Mode multijoueur** : créer un salon privé et inviter d'autres joueurs grâce à un code.
+- **Jusqu'à 4 participants** dans une partie, avec la possibilité de compléter les places libres par des bots.
+- **Jeu en temps réel** : déplacements, bombes, explosions et états des joueurs synchronisés.
+- **Bonus à récupérer** : augmenter le nombre de bombes disponibles ou leur portée.
+- **Personnages animés** et identité visuelle inspirée de l'univers carcéral.
+- **Paramètres personnalisables** : volume sonore et configuration des touches.
+- **Classement multijoueur** : consultation des victoires cumulées par pseudo.
+- **Sauvegarde des résultats** des manches dans MongoDB.
 
-### 🎮 Modes de jeu
+## 🕹️ Jouer
 
-- **Mode Solo** : affrontez trois bots contrôlés automatiquement par le jeu.
-- **Mode Multijoueur** : créez un salon privé et invitez vos amis grâce à un code unique.
-- **Jusqu'à 4 participants** par partie.
-- **Complétion par des bots** : possibilité de remplir les places disponibles avec des adversaires contrôlés par le jeu.
-- **Gestion des salons** : création, invitation, arrivée et départ des joueurs.
+### En ligne
 
-### 💣 Mécaniques de jeu
+Accéder directement à la version déployée :
 
-- Déplacement des personnages dans les quatre directions.
-- Pose de bombes avec déclenchement automatique des explosions.
-- Destruction des obstacles destructibles.
-- Élimination des joueurs touchés par les explosions.
-- Récupération de bonus pour améliorer les capacités des joueurs :
-  - Bonus BOMB : augmente le nombre de bombes pouvant être posées simultanément.
-  - Bonus FIRE : augmente la portée des explosions.
-- Système de victoire et de fin de manche.
-- Chronomètre de trois minutes par partie.
-
-### 🎨 Expérience utilisateur
-
-- Univers graphique inspiré d'une prison.
-- Personnages représentés par des sprites distincts.
-- Animations des déplacements.
-- Interface de jeu avec affichage des joueurs, des scores et du temps restant.
-- Effets sonores et réglage du volume.
-- Configuration personnalisable des commandes.
-
-### 🏆 Classement
-
-- Enregistrement des résultats des manches dans MongoDB.
-- Classement des joueurs selon leurs victoires en multijoueur.
-- Consultation des scores depuis une page dédiée.
-
-## 🕹️ Jouer à Prison Bomb
-
-Le jeu est accessible directement depuis un navigateur, sans installation préalable.
-
-<p align="center">
-  <a href="https://bomberman-webclient2-grp2.onrender.com/">
-    <strong>🚀 ACCÉDER AU JEU EN LIGNE</strong>
-  </a>
-</p>
+👉 **[Lancer Prison Bomb](https://bomberman-webclient2-grp2.onrender.com/)**
 
 ### Commandes par défaut
 
-| Action | Commande |
-|---|---|
-| Déplacement vers le haut | Flèche ↑ |
-| Déplacement vers le bas | Flèche ↓ |
-| Déplacement vers la gauche | Flèche ← |
-| Déplacement vers la droite | Flèche → |
+| Action | Touche |
+| --- | --- |
+| Se déplacer vers le haut | Flèche ↑ |
+| Se déplacer vers le bas | Flèche ↓ |
+| Se déplacer à gauche | Flèche ← |
+| Se déplacer à droite | Flèche → |
 | Poser une bombe | Espace |
 
-Les commandes peuvent être personnalisées depuis le menu des paramètres.
+Les touches peuvent être modifiées depuis le menu **Paramètres**.
 
-### Comment jouer en multijoueur ?
+### Créer ou rejoindre une partie
 
-1. Saisir un pseudonyme dans le menu principal.
-2. Choisir le mode multijoueur.
-3. Créer un salon ou rejoindre un salon existant.
-4. Partager le code du salon avec les autres participants.
-5. L'hôte lance la partie lorsque les joueurs sont prêts.
+1. Saisir un pseudo dans le menu principal.
+2. Choisir le mode solo ou multijoueur.
+3. En multijoueur, créer un salon puis partager son code, ou saisir le code d'un salon existant.
+4. L'hôte peut lancer la partie et choisir de compléter les places libres avec des bots.
 
-## 🛠️ Technologies utilisées
+## 🧰 Technologies
 
 | Domaine | Technologies |
-|---|---|
-| Frontend | HTML5, CSS3, JavaScript |
-| Rendu graphique | Canvas 2D |
-| Backend | Node.js |
-| Framework serveur | Express.js |
-| Communication temps réel | Socket.IO |
-| Base de données | MongoDB |
-| ODM | Mongoose |
-| Environnement local | Docker Compose |
-| Hébergement | Render |
+| --- | --- |
+| Interface | HTML5, CSS3, JavaScript |
+| Affichage du jeu | Canvas 2D |
+| Serveur | Node.js, Express |
+| Temps réel | Socket.IO |
+| Base de données | MongoDB, Mongoose |
+| Conteneurisation locale | Docker Compose |
+| Déploiement | Render |
 
-## ⚙️ Installation et lancement en local
+## ⚙️ Installation et lancement local
 
 ### Prérequis
 
-- Node.js 20.19 ou supérieur
+- Node.js **20.19 ou supérieur**
 - npm
-- Docker Desktop
+- Docker Desktop (pour démarrer MongoDB localement)
 - Git
 
-### 1. Cloner le dépôt
+### 1. Cloner le dépôt du projet collectif
 
 ```bash
 git clone https://github.com/fedrahc/bomberman-webclient2-grp2.git
@@ -119,13 +89,13 @@ cd bomberman-webclient2-grp2
 
 ### 2. Démarrer MongoDB
 
-À la racine du projet :
+Depuis la racine du projet :
 
 ```bash
 docker compose up -d mongodb
 ```
 
-MongoDB sera accessible localement sur le port `27017`.
+Le service utilise le port local `27017` et un volume Docker nommé `scores` pour conserver les données entre les redémarrages.
 
 ### 3. Installer les dépendances
 
@@ -133,21 +103,13 @@ MongoDB sera accessible localement sur le port `27017`.
 npm ci
 ```
 
-### 4. Lancer le serveur
+### 4. Démarrer le serveur
 
 ```bash
 npm start
 ```
 
-Le serveur démarre sur le port 3000 par défaut.
-
-Ouvrir ensuite l'adresse suivante dans un navigateur :
-
-```text
-http://localhost:3000
-```
-
-### Configuration de la base de données
+Ouvrir ensuite **http://localhost:3000** dans le navigateur.
 
 Par défaut, l'application utilise :
 
@@ -155,81 +117,84 @@ Par défaut, l'application utilise :
 mongodb://127.0.0.1:27017/bomberman
 ```
 
-Il est possible de définir une autre adresse MongoDB à l'aide de la variable d'environnement `MONGODB_URI`.
+Pour utiliser une autre instance MongoDB, définir la variable d'environnement `MONGODB_URI` avant le démarrage du serveur. La variable `PORT` permet également de choisir un autre port.
 
-La variable `PORT` permet également de personnaliser le port du serveur.
+## 🏆 Classement et persistance
+
+Les résultats des manches sont enregistrés dans MongoDB, dans la collection `rounds`. Le classement multijoueur est accessible depuis le menu du jeu ou directement à l'adresse :
+
+`/scores.html`
+
+L'API `GET /api/scores` renvoie les pseudos ayant remporté au moins une manche multijoueur, triés par nombre de victoires décroissant. En cas d'égalité, les pseudos sont triés par ordre alphabétique.
+
+Seules les victoires des joueurs humains en mode multijoueur alimentent le classement.
+
+Exemple de réponse :
+
+```json
+[
+  { "pseudo": "Lina", "victoires": 2 },
+  { "pseudo": "Ana", "victoires": 1 }
+]
+```
 
 ## 🧪 Tests
 
-Pour exécuter les tests automatisés :
+Exécuter les tests automatisés avec :
 
 ```bash
 npm test
 ```
 
-Un test d'intégration de la sauvegarde MongoDB est également disponible :
+Ce script vérifie les règles du classement.
+
+Le test d'intégration de la sauvegarde MongoDB se lance séparément :
 
 ```bash
 node --test test/integration/database.test.js
 ```
 
-Ce dernier nécessite une instance MongoDB accessible.
+Ce test nécessite une instance MongoDB disponible. Il crée une base temporaire dédiée et la supprime à la fin de son exécution.
 
-## 📂 Architecture du projet
+## 🗂️ Organisation du projet
 
 ```text
-bomberman-webclient2-grp2/
-│
-├── bot.js                  # Gestion du comportement des bots
-├── database.js             # Connexion et sauvegarde MongoDB
-├── game.js                 # Logique et règles du jeu
-├── scores.js               # API du classement
-├── server.js               # Serveur Express et Socket.IO
-├── compose.yaml            # Configuration Docker MongoDB
-│
-├── test/                   # Tests automatisés
-│
+.
+├── bot.js                 # Comportement des bots
+├── database.js            # Connexion MongoDB et sauvegarde des manches
+├── game.js                # Règles et logique du jeu
+├── scores.js              # API du classement
+├── server.js              # Serveur Express et événements Socket.IO
+├── test/                  # Tests automatisés et d'intégration
+├── compose.yaml           # Service MongoDB local
 └── public/
-    ├── index.html          # Interface principale
-    ├── client.js           # Logique côté client
-    ├── render.js           # Rendu graphique Canvas
-    ├── salons.html         # Interface des salons
-    ├── salons.js           # Gestion des salons côté client
-    ├── scores.html         # Page du classement
-    ├── scores.js           # Affichage des scores
-    ├── style.css           # Styles principaux
-    ├── salons.css          # Styles des salons
-    └── assets/             # Sprites et ressources graphiques
+    ├── index.html         # Menu et interface principale
+    ├── client.js          # Interactions côté client
+    ├── render.js          # Rendu du jeu sur Canvas
+    ├── salons.html        # Interface des salons multijoueurs
+    ├── scores.html        # Page du classement
+    └── assets/            # Sprites et ressources graphiques
 ```
 
-## 👥 Équipe de développement
+## 👥 Projet collaboratif
 
-**Prison Bomb** est un projet réalisé en équipe dans le cadre du projet **Bomberman Webclient 2 – Groupe 2**.
+Ce jeu est le résultat du travail collectif de l'équipe **Bomberman Webclient 2 – Groupe 2**.
 
-Le développement repose sur une collaboration autour de plusieurs aspects :
+Le développement s'organise autour de contributions complémentaires : logique et règles du jeu, serveur et communication temps réel, interface, expérience utilisateur, graphismes, tests et persistance des scores.
 
-- Conception et développement des mécaniques de jeu.
-- Développement du serveur et de la communication temps réel.
-- Création de l'interface utilisateur.
-- Réalisation des éléments graphiques et animations.
-- Gestion des salons multijoueurs et des bots.
-- Mise en place de la persistance des scores.
-- Tests, débogage et amélioration continue.
+### Contribuer
 
-Chaque membre contribue au développement et à l'évolution du projet.
+Pour proposer une amélioration :
 
-## 🤝 Contribution
+1. Forker le dépôt ou créer une branche dédiée à partir de la branche de travail.
+2. Développer et tester les modifications localement.
+3. Créer une Pull Request en décrivant clairement les changements réalisés.
+4. Attendre la revue de l'équipe avant l'intégration dans la branche principale.
 
-Les évolutions et corrections sont proposées au moyen de branches dédiées et de Pull Requests afin de faciliter la revue du code et la collaboration entre les membres de l'équipe.
-
-Toute contribution doit être testée avant d'être proposée à l'intégration dans la branche principale.
+Les contributions de chaque membre sont consultables dans l'onglet [Contributors du dépôt d'origine](https://github.com/fedrahc/bomberman-webclient2-grp2/graphs/contributors).
 
 ---
 
 <p align="center">
-  💥 **PRISON BOMB — UNE ARÈNE, DES BOMBES, UN SEUL VAINQUEUR !**
-</p>
-
-<p align="center">
-  Développé avec passion par l'équipe Bomberman Webclient 2 – Groupe 2.
+  <strong>💥 Prépare ta stratégie, pose tes bombes et tente de sortir vainqueur de Prison Bomb !</strong>
 </p>
